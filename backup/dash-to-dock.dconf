@@ -1,0 +1,25 @@
+[/]
+apply-custom-theme=false
+autohide=true
+autohide-in-fullscreen=true
+background-color='rgb(255, 255, 255)'
+background-opacity=0.22
+custom-background-color=true
+custom-theme-shrink=true
+dash-max-icon-size=40
+dock-fixed=false
+dock-position='BOTTOM'
+extend-height=false
+force-straight-corner=false
+height-fraction=0.39000000000000001
+icon-size-fixed=true
+intellihide=true
+intellihide-mode='ALL_WINDOWS'
+multi-monitor=false
+preferred-monitor=0
+running-indicator-style='SOLID'
+show-favorites=false
+show-mounts=false
+show-show-apps-button=false
+show-trash=false
+transparency-mode='FIXED'

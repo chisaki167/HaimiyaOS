@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+os.environ["WEBKIT_DISABLE_COMPOSITING_MODE"] = "1"
 import json
 import time
 import base64
@@ -102,12 +103,29 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
     color: #0f172a;
   }}
 
-  /* Liquid Glass Mixin */
+  /* Liquid Glass Mixin with Prism Sheen */
   .liquid-glass {{
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.12));
-    backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.58);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.75);
+    position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.10));
+    backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.62);
+    box-shadow:
+      0 14px 36px rgba(15, 23, 42, 0.18),
+      0 0 24px rgba(147, 197, 253, 0.22),
+      inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }}
+  .liquid-glass:hover {{
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 42px rgba(15, 23, 42, 0.22),
+      0 0 32px rgba(192, 132, 252, 0.32),
+      inset 0 1px 2px rgba(255, 255, 255, 0.95);
+  }}
+  @keyframes fadeSlideIn {{
+    from {{ opacity: 0; transform: translateY(12px) scale(0.97); }}
+    to {{ opacity: 1; transform: translateY(0) scale(1); }}
   }}
 
   /* Left Column */
@@ -270,6 +288,22 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
     object-fit: cover;
   }}
 
+  /* Analog Clock */
+  .analog-card {{
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }}
+  .analog-svg {{
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.18));
+  }}
+
   .calendar-card {{
     width: 215px;
     border-radius: 22px;
@@ -364,6 +398,22 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
       <div class="cal-weekday" id="cal-weekday">Thứ Năm</div>
       <div class="week-strip" id="week-strip"></div>
     </div>
+
+    <div class="analog-card liquid-glass">
+      <svg class="analog-svg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+        <g stroke="rgba(15,23,42,0.7)" stroke-linecap="round">
+          <line x1="50" y1="8" x2="50" y2="14" stroke-width="2"/>
+          <line x1="50" y1="86" x2="50" y2="92" stroke-width="2"/>
+          <line x1="8" y1="50" x2="14" y2="50" stroke-width="2"/>
+          <line x1="86" y1="50" x2="92" y2="50" stroke-width="2"/>
+        </g>
+        <line id="hand-hour" x1="50" y1="50" x2="50" y2="26" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+        <line id="hand-min" x1="50" y1="50" x2="50" y2="16" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+        <line id="hand-sec" x1="50" y1="56" x2="50" y2="13" stroke="#ef4444" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="3" fill="#ef4444"/>
+      </svg>
+    </div>
   </div>
 
   <script>
@@ -392,6 +442,13 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
       strip.innerHTML = labels.map((l, idx) =>
         `<div class="week-day ${{idx === data.wday ? 'active' : ''}}">${{l}}</div>`
       ).join('');
+
+      const sDeg = data.sec * 6;
+      const mDeg = data.min * 6 + data.sec * 0.1;
+      const hDeg = (data.hour % 12) * 30 + data.min * 0.5;
+      document.getElementById('hand-sec').setAttribute('transform', `rotate(${{sDeg}} 50 50)`);
+      document.getElementById('hand-min').setAttribute('transform', `rotate(${{mDeg}} 50 50)`);
+      document.getElementById('hand-hour').setAttribute('transform', `rotate(${{hDeg}} 50 50)`);
     }}
   </script>
 </body>
@@ -435,7 +492,7 @@ class DesktopWidgets(Gtk.Window):
         self.add(self.webview)
         self.show_all()
 
-        GLib.timeout_add_seconds(2, self.push_stats)
+        GLib.timeout_add_seconds(1, self.push_stats)
         GLib.idle_add(self.push_stats)
 
     def on_action(self, manager, message):
@@ -458,6 +515,9 @@ class DesktopWidgets(Gtk.Window):
         payload = {
             "hh": f"{now.tm_hour:02d}",
             "mm": f"{now.tm_min:02d}",
+            "hour": now.tm_hour,
+            "min": now.tm_min,
+            "sec": now.tm_sec,
             "day": str(now.tm_mday),
             "month": str(now.tm_mon),
             "wday": now.tm_wday,
