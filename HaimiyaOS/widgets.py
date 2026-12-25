@@ -103,23 +103,18 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
     color: #0f172a;
   }}
 
-  /* Liquid Glass Mixin (Clean Airy Glass, No Dark Halo) */
+  /* Liquid Glass Mixin (Clean Airy Glass, Zero Outer Halo) */
   .liquid-glass {{
     position: relative;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16));
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.18));
     backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    box-shadow:
-      0 6px 20px rgba(147, 197, 253, 0.18),
-      inset 0 1px 2px rgba(255, 255, 255, 0.9);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.92);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }}
   .liquid-glass:hover {{
     transform: translateY(-2px);
-    box-shadow:
-      0 10px 26px rgba(192, 132, 252, 0.25),
-      inset 0 1px 2px rgba(255, 255, 255, 0.98);
   }}
   @keyframes fadeSlideIn {{
     from {{ opacity: 0; transform: translateY(12px) scale(0.97); }}
