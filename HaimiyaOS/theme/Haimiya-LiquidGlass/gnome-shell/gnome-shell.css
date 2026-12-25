@@ -1,0 +1,60 @@
+/* HaimiyaOS Liquid Glass GNOME Shell Theme */
+
+#panel {
+  background-color: rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 16px rgba(147, 197, 253, 0.15);
+}
+
+.popup-menu-boxpointer,
+.candidate-popup-boxpointer {
+  -arrow-background-color: rgba(255, 255, 255, 0.68);
+  -arrow-border-color: rgba(255, 255, 255, 0.85);
+  -arrow-border-width: 1px;
+  -arrow-border-radius: 22px;
+  -boxpointer-gap: 6px;
+}
+
+.popup-menu-content {
+  background-color: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  padding: 10px;
+}
+
+.popup-menu-item {
+  border-radius: 12px;
+  transition-duration: 150ms;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:focus {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+.quick-settings {
+  background-color: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  padding: 14px;
+}
+
+.quick-toggle,
+.quick-menu-toggle .quick-toggle {
+  background-color: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+}
+
+.quick-toggle:checked {
+  background-color: rgba(59, 130, 246, 0.82);
+  color: #ffffff;
+}
+
+.notification-banner {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
