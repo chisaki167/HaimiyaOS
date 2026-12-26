@@ -103,25 +103,18 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
     color: #0f172a;
   }}
 
-  /* Liquid Glass Mixin with Prism Sheen */
+  /* Liquid Glass Mixin (Clean Airy Glass, Zero Outer Halo) */
   .liquid-glass {{
     position: relative;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.10));
-    backdrop-filter: blur(26px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.62);
-    box-shadow:
-      0 14px 36px rgba(15, 23, 42, 0.18),
-      0 0 24px rgba(147, 197, 253, 0.22),
-      inset 0 1px 2px rgba(255, 255, 255, 0.85);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.18));
+    backdrop-filter: blur(24px) saturate(180%);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.92);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }}
   .liquid-glass:hover {{
     transform: translateY(-2px);
-    box-shadow:
-      0 18px 42px rgba(15, 23, 42, 0.22),
-      0 0 32px rgba(192, 132, 252, 0.32),
-      inset 0 1px 2px rgba(255, 255, 255, 0.95);
   }}
   @keyframes fadeSlideIn {{
     from {{ opacity: 0; transform: translateY(12px) scale(0.97); }}
