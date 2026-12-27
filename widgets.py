@@ -70,19 +70,19 @@ def get_ram_percent():
 
 def get_media_info():
     try:
-        status = subprocess.check_output(
-            ["playerctl", "status"], stderr=subprocess.DEVNULL, timeout=1
+        out = subprocess.check_output(
+            ["playerctl", "metadata", "--format", "{{status}}|{{title}}|{{artist}}"],
+            stderr=subprocess.DEVNULL,
+            timeout=1,
         ).decode().strip()
-        title = subprocess.check_output(
-            ["playerctl", "metadata", "title"], stderr=subprocess.DEVNULL, timeout=1
-        ).decode().strip()
-        artist = subprocess.check_output(
-            ["playerctl", "metadata", "artist"], stderr=subprocess.DEVNULL, timeout=1
-        ).decode().strip()
+        parts = out.split("|", 2)
+        status = parts[0] if len(parts) > 0 else ""
+        title = parts[1] if len(parts) > 1 and parts[1] else "No Media"
+        artist = parts[2] if len(parts) > 2 and parts[2] else "Ready"
         return {
             "playing": status == "Playing",
-            "title": title or "No Media",
-            "artist": artist or "Ready",
+            "title": title,
+            "artist": artist,
         }
     except Exception:
         return {"playing": False, "title": "Chưa phát nhạc", "artist": "Mở Spotify / Trình duyệt"}
