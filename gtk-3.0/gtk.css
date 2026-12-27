@@ -1,0 +1,41 @@
+/* HaimiyaOS Refined macOS Traffic-Light Window Buttons */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: 0 3.5px;
+  border-radius: 999px;
+  color: transparent;
+  background-image: none;
+  border: 0.5px solid rgba(0, 0, 0, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all 150ms ease;
+}
+
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  background-color: #ff5f57;
+}
+headerbar button.titlebutton.close:hover {
+  background-color: #ff453a;
+  color: rgba(77, 0, 0, 0.7);
+}
+
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+  background-color: #febc2e;
+}
+headerbar button.titlebutton.minimize:hover {
+  background-color: #f5a623;
+  color: rgba(77, 50, 0, 0.7);
+}
+
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+  background-color: #28c840;
+}
+headerbar button.titlebutton.maximize:hover {
+  background-color: #20b838;
+  color: rgba(0, 60, 15, 0.7);
+}

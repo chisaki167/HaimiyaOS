@@ -8,7 +8,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "==> Installing HaimiyaOS Liquid Glass Desktop..."
 
 mkdir -p "$INSTALL_DIR/assets" "$SERVICE_DIR"
-cp -r "$SCRIPT_DIR/assets/"* "$INSTALL_DIR/assets/"
+if [ -d "$SCRIPT_DIR/assets" ]; then
+  cp -r "$SCRIPT_DIR/assets/"* "$INSTALL_DIR/assets/"
+fi
 cp "$SCRIPT_DIR/widgets.py" "$INSTALL_DIR/widgets.py"
 chmod +x "$INSTALL_DIR/widgets.py"
 

@@ -9,7 +9,13 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-gi.require_version("WebKit2", "4.0")
+try:
+    gi.require_version("WebKit2", "4.0")
+except ValueError:
+    try:
+        gi.require_version("WebKit2", "4.1")
+    except ValueError:
+        pass
 from gi.repository import Gtk, Gdk, WebKit2, GLib
 
 ASSETS_DIR = os.path.expanduser("~/.local/share/anime-desktop/assets")
@@ -452,13 +458,18 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
 class DesktopWidgets(Gtk.Window):
     def __init__(self):
         super().__init__(type=Gtk.WindowType.TOPLEVEL)
-        self.set_title("AnimeDesktopWidgets")
+        self.set_title("HaimiyaOS Widgets")
         self.set_decorated(False)
         self.set_skip_taskbar_hint(True)
         self.set_skip_pager_hint(True)
-        self.set_type_hint(Gdk.WindowTypeHint.DESKTOP)
+        # Sử dụng DOCK hoặc UTILITY thay vì DESKTOP thuần để các Window Manager hiện trên lớp nền desktop mà không bị Mutter/GNOME Shell che khuất hoàn toàn
+        self.set_type_hint(Gdk.WindowTypeHint.DOCK)
         self.set_keep_below(True)
         self.stick()
+
+        # Cho phép tương tác chuột
+        self.set_accept_focus(True)
+        self.add_events(Gdk.EventMask.ALL_EVENTS_MASK)
 
         screen = self.get_screen()
         visual = screen.get_rgba_visual()
@@ -525,6 +536,8 @@ class DesktopWidgets(Gtk.Window):
 
 
 if __name__ == "__main__":
+    print("Starting DesktopWidgets...")
     win = DesktopWidgets()
+    print("Window initialized successfully.")
     win.connect("destroy", Gtk.main_quit)
     Gtk.main()
