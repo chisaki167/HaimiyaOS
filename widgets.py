@@ -496,7 +496,7 @@ class DesktopWidgets(Gtk.Window):
         self.add(self.webview)
         self.show_all()
 
-        GLib.timeout_add_seconds(1, self.push_stats)
+        GLib.timeout_add_seconds(5, self.push_stats)
         GLib.idle_add(self.push_stats)
 
     def on_action(self, manager, message):

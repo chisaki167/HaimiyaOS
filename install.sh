@@ -48,7 +48,9 @@ Type=simple
 Environment=DISPLAY=:0
 ExecStart=/usr/bin/python3 $INSTALL_DIR/widgets.py
 Restart=always
-RestartSec=2
+RestartSec=5
+CPUSchedulingPolicy=other
+Nice=10
 
 [Install]
 WantedBy=default.target
