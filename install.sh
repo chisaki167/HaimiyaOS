@@ -55,8 +55,10 @@ else
     gsettings set org.gnome.desktop.background picture-uri-dark "file://$INSTALL_DIR/assets/wallpaper.png"
   fi
 
-  # Window buttons on the left (macOS style)
+  # Window buttons on the left (macOS style) & current cursor/GTK theme
   gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
+  gsettings set org.gnome.desktop.interface cursor-theme 'whiteglass'
+  gsettings set org.gnome.desktop.interface gtk-theme 'WhiteSur-Light'
 
   # Liquid Glass centered auto-hide dock (dash-to-dock)
   dconf write /org/gnome/shell/extensions/dash-to-dock/dock-position "'BOTTOM'"
