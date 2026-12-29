@@ -20,8 +20,20 @@ if [ -f "$INSTALL_DIR/assets/wallpaper.png" ]; then
   gsettings set org.gnome.desktop.background picture-uri-dark "file://$INSTALL_DIR/assets/wallpaper.png"
 fi
 
-# Window buttons on the left (macOS / Hyprland style)
+# Window buttons on the left (macOS style)
 gsettings set org.gnome.desktop.wm.preferences button-layout 'close,minimize,maximize:'
+
+# Auto setup 8GB Swap RAM (if not exists)
+if ! swapon --show | grep -q "/swapfile"; then
+  echo "==> Setting up 8GB Swap RAM..."
+  sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
+  sudo chmod 600 /swapfile
+  sudo mkswap /swapfile
+  sudo swapon /swapfile
+  if ! grep -q "/swapfile" /etc/fstab; then
+    echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+  fi
+fi
 
 # Liquid Glass centered auto-hide dock (dash-to-dock)
 dconf write /org/gnome/shell/extensions/dash-to-dock/dock-position "'BOTTOM'"
