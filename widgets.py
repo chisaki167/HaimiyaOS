@@ -377,8 +377,6 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
     </div>
 
     <div class="card liquid-glass">
-      <div class="sys-row"><span>CPU</span><span id="cpu-val">0%</span></div>
-      <div class="bar-bg"><div class="bar-fill" id="cpu-bar" style="width: 0%"></div></div>
       <div class="sys-row"><span>RAM</span><span id="ram-val">0%</span></div>
       <div class="bar-bg" style="margin-bottom:0"><div class="bar-fill" id="ram-bar" style="width: 0%"></div></div>
     </div>
@@ -425,8 +423,6 @@ HTML_TEMPLATE = f"""<!DOCTYPE html>
     function updateStats(data) {{
       document.getElementById('hh').textContent = data.hh;
       document.getElementById('mm').textContent = data.mm;
-      document.getElementById('cpu-val').textContent = data.cpu + '%';
-      document.getElementById('cpu-bar').style.width = data.cpu + '%';
       document.getElementById('ram-val').textContent = data.ram + '%';
       document.getElementById('ram-bar').style.width = data.ram + '%';
       document.getElementById('cal-day').textContent = data.day;
@@ -462,9 +458,10 @@ class DesktopWidgets(Gtk.Window):
         self.set_decorated(False)
         self.set_skip_taskbar_hint(True)
         self.set_skip_pager_hint(True)
-        # Sử dụng DOCK hoặc UTILITY thay vì DESKTOP thuần để các Window Manager hiện trên lớp nền desktop mà không bị Mutter/GNOME Shell che khuất hoàn toàn
-        self.set_type_hint(Gdk.WindowTypeHint.DOCK)
+        # Đặt lớp DESKTOP + keep_below để widget chỉ nằm trên màn hình chính, không đè lên các ứng dụng khác
+        self.set_type_hint(Gdk.WindowTypeHint.DESKTOP)
         self.set_keep_below(True)
+        self.set_focus_on_map(False)
         self.stick()
 
         # Cho phép tương tác chuột
@@ -496,7 +493,7 @@ class DesktopWidgets(Gtk.Window):
         self.add(self.webview)
         self.show_all()
 
-        GLib.timeout_add_seconds(5, self.push_stats)
+        GLib.timeout_add_seconds(10, self.push_stats)
         GLib.idle_add(self.push_stats)
 
     def on_action(self, manager, message):
@@ -526,7 +523,6 @@ class DesktopWidgets(Gtk.Window):
             "month": str(now.tm_mon),
             "wday": now.tm_wday,
             "weekday": weekdays[now.tm_wday],
-            "cpu": get_cpu_percent(),
             "ram": get_ram_percent(),
             "media": get_media_info(),
         }

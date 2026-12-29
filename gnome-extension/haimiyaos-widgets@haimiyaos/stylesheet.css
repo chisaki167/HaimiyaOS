@@ -1,0 +1,48 @@
+.haimiya-container {
+  padding: 28px;
+}
+
+.haimiya-card {
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  color: #ffffff;
+  width: 210px;
+}
+
+.haimiya-time {
+  font-size: 42px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.haimiya-date-day {
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff6b6b;
+}
+
+.haimiya-date-sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.haimiya-ram-row {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.haimiya-bar-bg {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  height: 8px;
+}
+
+.haimiya-bar-fill {
+  background-color: #a78bfa;
+  border-radius: 6px;
+  height: 8px;
+}

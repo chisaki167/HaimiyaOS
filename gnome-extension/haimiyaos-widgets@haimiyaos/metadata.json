@@ -1,0 +1,7 @@
+{
+  "uuid": "haimiyaos-widgets@haimiyaos",
+  "name": "HaimiyaOS Desktop Widgets",
+  "description": "Lightweight desktop widgets on the background layer",
+  "shell-version": ["46"],
+  "version": 1
+}
