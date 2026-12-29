@@ -20,6 +20,8 @@ if echo "$DESKTOP_ENV" | grep -qE "xfce"; then
   echo "==> Detected XFCE (X11). Applying XFCE configuration..."
   if command -v xfconf-query >/dev/null 2>&1; then
     xfconf-query -c xfwm4 -p /general/button_layout -s "CMH|O" 2>/dev/null || true
+    xfconf-query -c xsettings -p /Gtk/CursorThemeName -s "whiteglass" 2>/dev/null || true
+    xfconf-query -c xsettings -p /Net/ThemeName -s "WhiteSur-Light" 2>/dev/null || true
     if [ -f "$INSTALL_DIR/assets/wallpaper.png" ]; then
       for prop in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep "last-image$"); do
         xfconf-query -c xfce4-desktop -p "$prop" -s "$INSTALL_DIR/assets/wallpaper.png" 2>/dev/null || true
